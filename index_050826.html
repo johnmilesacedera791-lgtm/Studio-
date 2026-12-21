@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>John Miles Acedera</title>
+<meta name="claude:search" content="Personal website of a 4th year college student with pages for home, all about myself, passion, family, journey and future plan. Dark calm design with a quote, a music player and photo slots the owner fills by uploading. School project, portfolio, about me site.">
+<style>
+/* Layout: one calm dark column; six pages switched by hash; photo and music slots filled by upload */
+:root{
+  --bg:#12161b; --surface:#1a2027; --line:#2a323c; --fg:#e8ebf0; --muted:#9aa5b3; --accent:#a9c7cf; --accent-ink:#10181c;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif; --body:'Inter','Segoe UI',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:-.01em}
+h3{font-size:1.15rem}
+p{margin:0}
+.label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.page{display:none;flex-direction:column;gap:28px}
+.page.on{display:flex}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.btn{font:inherit;font-size:.9rem;font-weight:600;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--accent)}
+.btn.solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lead{color:var(--muted);max-width:60ch}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:32px;align-items:center;padding-block:16px}
+.hero .who{display:flex;flex-direction:column;gap:14px}
+.quote{border-left:2px solid var(--accent);padding-left:16px;font-family:var(--display);font-size:1.35rem;line-height:1.35}
+.nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.nav a{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--fg);display:flex;flex-direction:column;gap:4px}
+.nav a:hover{border-color:var(--accent)}
+.nav a span{color:var(--muted);font-size:.88rem}
+.philo{background:var(--surface);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.philo p{font-size:1.1rem}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.player .t{flex:1 1 140px;min-width:0;font-size:.9rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* photo slot */
+.slot{position:relative;aspect-ratio:4/5;max-width:100%;border:1px dashed var(--line);border-radius:12px;background:var(--surface);overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.slot.wide{aspect-ratio:16/10}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .hint{color:var(--muted);font-size:.9rem;text-align:center;padding:12px}
+.slot .hint b{display:block;color:var(--fg);margin-bottom:2px}
+.slot .change{position:absolute;right:8px;bottom:8px;background:rgba(18,22,27,.8);color:var(--fg);font-size:.75rem;padding:4px 10px;border-radius:6px;display:none}
+.slot.has .hint{display:none}.slot.has .change{display:block}
+.slot input{display:none}
+
+/* content */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fact{background:var(--surface);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.fact b{font-family:var(--display);font-size:1.2rem;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.block{display:flex;flex-direction:column;gap:10px}
+.stat{display:flex;flex-direction:column;gap:2px;padding:18px 20px;border:1px solid var(--line);border-radius:12px}
+.stat b{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.member{background:var(--surface);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:700;color:var(--accent)}
+.member b{overflow-wrap:anywhere}
+.path{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.step{padding:0 0 22px 20px;position:relative;display:flex;flex-direction:column;gap:4px}
+.step::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.foot{color:var(--muted);font-size:.85rem;text-align:center;padding-top:8px}
+
+@media(max-width:640px){
+  .hero,.two{grid-template-columns:minmax(0,1fr)}
+  .hero .slot{max-width:260px}
+}
+@media(prefers-reduced-motion:no-preference){.page.on{animation:in .35s ease}@keyframes in{from{opacity:.0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+
+<style>html{background:#12161b}body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<main class="page" id="home">
+  <div class="hero">
+    <div class="who">
+      <span class="label">Personal website</span>
+      <h1>John Miles C. Acedera</h1>
+      <p class="lead">22 years old. 4th year college student. This is my story, my passion and where I am going.</p>
+      <div class="quote">“Don't give yourself limitations.”</div>
+    </div>
+    <label class="slot" data-key="photo-main" aria-label="Add your main photo">
+      <input type="file" accept="image/*"><img alt="John Miles">
+      <span class="hint"><b>Add your photo</b>Tap to upload</span><span class="change">Change</span>
+    </label>
+  </div>
+
+  <div class="philo">
+    <span class="label">Life philosophy</span>
+    <p>If you can manage your emotions and mindset, no one can stop you from reaching the top.</p>
+  </div>
+
+  <div class="player">
+    <button class="btn solid" id="play" type="button">Play</button>
+    <span class="t" id="track">No music yet. Add your song.</span>
+    <label class="btn">Add music<input id="musicIn" type="file" accept="audio/*" style="display:none"></label>
+    <audio id="aud" loop></audio>
+  </div>
+
+  <nav class="nav" aria-label="Pages">
+    <a href="#about"><b>All About Myself</b><span>Who I am</span></a>
+    <a href="#passion"><b>Passion</b><span>Working out</span></a>
+    <a href="#family"><b>Family</b><span>The people behind me</span></a>
+    <a href="#journey"><b>Journey</b><span>Memories and milestones</span></a>
+    <a href="#future"><b>Future Plan</b><span>Where I am headed</span></a>
+  </nav>
+</main>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+  <div class="top"><a class="btn" href="#home">← Back to Home</a><span class="label">All About Myself</span></div>
+  <h2>All About Myself</h2>
+  <div class="two">
+    <label class="slot" data-key="photo-about" aria-label="Add a photo">
+      <input type="file" accept="image/*"><img alt="John Miles">
+      <span class="hint"><b>Add a photo</b>Tap to upload</span><span class="change">Change</span>
+    </label>
+    <div class="block">
+      <div class="facts">
+        <div class="fact"><span class="label">Name</span><b>John Miles C. Acedera</b></div>
+        <div class="fact"><span class="label">Age</span><b>22</b></div>
+        <div class="fact"><span class="label">Sex</span><b>Male</b></div>
+        <div class="fact"><span class="label">Year level</span><b>4th year college</b></div>
+      </div>
+      <div class="philo"><span class="label">Favorite quote</span><p>“Don't give yourself limitations.”</p></div>
+      <div class="philo"><span class="label">Life philosophy</span><p>If you can manage your emotions and mindset, no one can stop you from reaching the top.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PASSION -->
+<section class="page" id="passion">
+  <div class="top"><a class="btn" href="#home">← Back to Home</a><span class="label">Passion</span></div>
+  <h2>Working out</h2>
+  <label class="slot wide" data-key="photo-passion" aria-label="Add a workout photo">
+    <input type="file" accept="image/*"><img alt="Working out">
+    <span class="hint"><b>Add a workout photo</b>Tap to upload</span><span class="change">Change</span>
+  </label>
+  <div class="two">
+    <div class="block">
+      <h3>Why I train</h3>
+      <p>Working out is my passion. It builds the discipline and the mindset I live by: manage your mind and emotions, and you can keep going when things get hard.</p>
+    </div>
+    <div class="stat"><span class="label">Longest run</span><b>45.45 km</b><span>Taytay, Rizal to Tanay, Sampaloc, Rizal</span></div>
+  </div>
+</section>
+
+<!-- FAMILY -->
+<section class="page" id="family">
+  <div class="top"><a class="btn" href="#home">← Back to Home</a><span class="label">Family</span></div>
+  <h2>My Family</h2>
+  <label class="slot wide" data-key="photo-family" aria-label="Add a family photo">
+    <input type="file" accept="image/*"><img alt="My family">
+    <span class="hint"><b>Add a family photo</b>Tap to upload</span><span class="change">Change</span>
+  </label>
+  <div class="members">
+    <div class="member"><div class="avatar">MG</div><b>Mary Grace C. Acedera</b></div>
+    <div class="member"><div class="avatar">EM</div><b>Edmar Mallanao</b></div>
+    <div class="member"><div class="avatar">PA</div><b>Phobie C. Acedera</b></div>
+    <div class="member"><div class="avatar">TA</div><b>Timothy C. Acedera</b></div>
+    <div class="member"><div class="avatar">AA</div><b>Alyca C. Acedera</b></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="page" id="journey">
+  <div class="top"><a class="btn" href="#home">← Back to Home</a><span class="label">Journey</span></div>
+  <h2>My Journey</h2>
+  <div class="two">
+    <label class="slot" data-key="photo-journey" aria-label="Add a journey photo">
+      <input type="file" accept="image/*"><img alt="My journey">
+      <span class="hint"><b>Add a photo</b>Tap to upload</span><span class="change">Change</span>
+    </label>
+    <div class="path">
+      <div class="step"><span class="label">Key memory</span><h3>45.45 km on foot</h3><p>I ran 45.45 km from Taytay, Rizal to Tanay, Sampaloc, Rizal.</p></div>
+      <div class="step"><span class="label">Milestone</span><h3>Working hard for myself</h3><p>I work hard for myself, and every step I take is built on that.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section class="page" id="future">
+  <div class="top"><a class="btn" href="#home">← Back to Home</a><span class="label">Future Plan</span></div>
+  <h2>Future Plan</h2>
+  <div class="two">
+    <div class="block">
+      <p class="lead" style="font-size:1.15rem">I plan to work abroad and become a citizen of the country where I work.</p>
+      <div class="quote">“Don't give yourself limitations.”</div>
+    </div>
+    <label class="slot wide" data-key="photo-future" aria-label="Add a photo">
+      <input type="file" accept="image/*"><img alt="My future">
+      <span class="hint"><b>Add a photo</b>Tap to upload</span><span class="change">Change</span>
+    </label>
+  </div>
+</section>
+
+<p class="foot">John Miles C. Acedera · Personal Website · Task Sheet No. 10</p>
+</div>
+
+<script>
+(function(){
+  // ---- routing
+  var ids=['home','about','passion','family','journey','future'];
+  function route(){
+    var h=(location.hash||'').replace('#','');
+    if(ids.indexOf(h)<0)h='home';
+    ids.forEach(function(i){document.getElementById(i).classList.toggle('on',i===h)});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);route();
+
+  // ---- storage (IndexedDB, per browser)
+  var dbp=null;
+  function db(){
+    if(dbp)return dbp;
+    dbp=new Promise(function(res,rej){
+      try{
+        var r=indexedDB.open('john-site',1);
+        r.onupgradeneeded=function(){r.result.createObjectStore('f')};
+        r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)};
+      }catch(e){rej(e)}
+    });
+    return dbp;
+  }
+  function put(k,v){return db().then(function(d){return new Promise(function(res,rej){var t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=res;t.onerror=rej})}).catch(function(){})}
+  function get(k){return db().then(function(d){return new Promise(function(res){var q=d.transaction('f').objectStore('f').get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){res(null)}})}).catch(function(){return null})}
+
+  // ---- photos
+  function shrink(file){
+    return new Promise(function(res){
+      var img=new Image(),u=URL.createObjectURL(file);
+      img.onload=function(){
+        var m=1600,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');
+        c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        c.toBlob(function(b){URL.revokeObjectURL(u);res(b||file)},'image/jpeg',.88);
+      };
+      img.onerror=function(){URL.revokeObjectURL(u);res(file)};
+      img.src=u;
+    });
+  }
+  function show(slot,blob){
+    var im=slot.querySelector('img');
+    if(im.dataset.u)URL.revokeObjectURL(im.dataset.u);
+    var u=URL.createObjectURL(blob);im.dataset.u=u;im.src=u;slot.classList.add('has');
+  }
+  document.querySelectorAll('.slot').forEach(function(slot){
+    var key=slot.dataset.key,inp=slot.querySelector('input');
+    var nm=key.replace('photo-','');
+    var cands=[];
+    ['','images/'].forEach(function(d){['jpg','jpeg','png','webp','JPG','JPEG','PNG'].forEach(function(e){cands.push(d+nm+'.'+e)})});
+    (function tryNext(i){
+      if(i>=cands.length){get(key).then(function(b){if(b)show(slot,b)});return}
+      var t=new Image();
+      t.onload=function(){var im=slot.querySelector('img');im.src=t.src;slot.classList.add('has')};
+      t.onerror=function(){tryNext(i+1)};
+      t.src=cands[i];
+    })(0);
+    inp.addEventListener('change',function(){
+      var f=inp.files&&inp.files[0];if(!f)return;
+      shrink(f).then(function(b){show(slot,b);put(key,b)});
+    });
+  });
+
+  // ---- music
+  var aud=document.getElementById('aud'),btn=document.getElementById('play'),tr=document.getElementById('track');
+  function setTrack(blob,name){
+    if(aud.dataset.u)URL.revokeObjectURL(aud.dataset.u);
+    var u=URL.createObjectURL(blob);aud.dataset.u=u;aud.src=u;tr.textContent=name||'My song';
+  }
+  var fromRepo=false;
+  aud.addEventListener('error',function(){
+    if(fromRepo&&!aud.dataset.u&&mi>=mc.length-1){fromRepo=false;get('music').then(function(r){if(r&&r.blob)setTrack(r.blob,r.name);else tr.textContent='No music yet. Add your song.'})}
+  });
+  var mc=['song.mp3','music/song.mp3'],mi=0;
+  aud.addEventListener('error',function nx(){if(mi<mc.length-1&&!aud.dataset.u){mi++;aud.src=mc[mi]}});
+  aud.src=mc[0];fromRepo=true;tr.textContent='My song';
+  document.getElementById('musicIn').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0];if(!f)return;
+    setTrack(f,f.name);put('music',{blob:f,name:f.name});
+    aud.play().then(function(){btn.textContent='Pause'}).catch(function(){});
+  });
+  btn.addEventListener('click',function(){
+    if(!aud.src){tr.textContent='Tap "Add music" first.';return}
+    if(aud.paused){aud.play().then(function(){btn.textContent='Pause'}).catch(function(){})}
+    else{aud.pause();btn.textContent='Play'}
+  });
+  aud.addEventListener('pause',function(){btn.textContent='Play'});
+  aud.addEventListener('play',function(){btn.textContent='Pause'});
+})();
+</script>
+</body>
+</html>
